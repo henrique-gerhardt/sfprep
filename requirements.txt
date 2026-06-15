@@ -1,0 +1,4 @@
+numpy>=1.24
+pillow>=9.0
+opencv-python>=4.7
+# Config parsing uses the standard-library tomllib (Python >= 3.11).

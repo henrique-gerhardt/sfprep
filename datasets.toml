@@ -1,0 +1,46 @@
+# sphereflow-dataprep configuration
+# This is the ONE place you edit to aggregate datasets into the standard format.
+#
+# Add a dataset:
+#   1. Add a [[dataset]] block below.
+#   2. If its folder layout is new, add an adapter (copy sfprep/adapters/_template.py)
+#      and set `type` to the name you @register(...) it under.
+#   3. Run:  python -m sfprep build  &&  python -m sfprep diagnose --apply
+
+out_dir   = "data_manifest"   # manifest + summary (small, portable)
+shards_dir = "shards"         # normalized tensors (large, regenerable, git-ignored)
+val_every = 6                 # every Nth sequence -> validation (sequence-level holdout)
+
+[[dataset]]
+name = "flow360"              # label used in the manifest / output shards
+type = "flow360"              # selects the adapter
+root = "/Volumes/External SSD/Mestrado/Datasets/FLOW360_train_test"
+enabled = true
+default_convention = "identity"   # validated convention used by the model repo
+pin_convention = true             # lock it: FLOW360 motion is too small to diagnose photometrically
+
+[[dataset]]
+name = "replica360"
+type = "replica360"
+root = "/Volumes/External SSD/Mestrado/Datasets/replica_360"
+enabled = true
+default_convention = "identity"
+
+[[dataset]]
+name = "mpf"
+type = "mpf"
+root = "/Volumes/External SSD/Mestrado/Datasets/ECCV2022MPF-net_dataset"
+enabled = true
+default_convention = "identity"   # diagnosis overrides to "negated"
+
+# ---------------------------------------------------------------------------
+# Example: FlowScape, once you obtain access. Add an adapter first
+# (sfprep/adapters/flowscape.py, copied from _template.py), import it in
+# sfprep/adapters/__init__.py, then flip enabled = true.
+# ---------------------------------------------------------------------------
+# [[dataset]]
+# name = "flowscape"
+# type = "flowscape"
+# root = "/path/to/FlowScape"
+# enabled = false
+# default_convention = "identity"

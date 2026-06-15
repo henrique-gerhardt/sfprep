@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "created": "2026-06-14T14:20:42",
+  "roots": {
+    "flow360": "/Volumes/External SSD/Mestrado/Datasets/FLOW360_train_test",
+    "replica360": "/Volumes/External SSD/Mestrado/Datasets/replica_360",
+    "mpf": "/Volumes/External SSD/Mestrado/Datasets/ECCV2022MPF-net_dataset"
+  },
+  "datasets": {
+    "flow360": {
+      "root": "/Volumes/External SSD/Mestrado/Datasets/FLOW360_train_test",
+      "pairs": 7913,
+      "sequences": 29,
+      "native_hw": [
+        512,
+        1024
+      ],
+      "splits": {
+        "train": 4555,
+        "val": 791,
+        "test": 2567
+      },
+      "directions": {
+        "forward": 3971,
+        "backward": 3942
+      },
+      "flow_convention": "identity",
+      "pin_convention": true,
+      "convention_diagnosis": {
+        "samples": 40,
+        "zero_flow_error": 2.9156292214989663,
+        "convention_errors": {
+          "identity": 3.1013943284749983,
+          "negated": 2.8949393764138223,
+          "negate_x": 3.291591428220272,
+          "negate_y": 3.3442328214645385,
+          "swap_xy": 4.304678490757942,
+          "swap_xy_negated": 4.360671934485436,
+          "swap_xy_negate_x": 4.499870520830155,
+          "swap_xy_negate_y": 4.4799127846956255
+        },
+        "best_convention": "negated",
+        "best_error": 2.8949393764138223,
+        "improvement_vs_zero_pct": 0.7096185253112225,
+        "conclusive": false,
+        "pinned": true,
+        "default_convention": "identity",
+        "final_convention": "identity"
+      }
+    },
+    "replica360": {
+      "root": "/Volumes/External SSD/Mestrado/Datasets/replica_360",
+      "pairs": 1908,
+      "sequences": 54,
+      "native_hw": [
+        640,
+        1280
+      ],
+      "splits": {
+        "train": 1746,
+        "val": 162
+      },
+      "directions": {
+        "forward": 954,
+        "backward": 954
+      },
+      "flow_convention": "identity",
+      "pin_convention": false,
+      "convention_diagnosis": {
+        "samples": 40,
+        "zero_flow_error": 19.751683139801024,
+        "convention_errors": {
+          "identity": 3.3204208314418793,
+          "negated": 28.891224098205566,
+          "negate_x": 24.30348331928253,
+          "negate_y": 16.0904212474823,
+          "swap_xy": 32.990537071228026,
+          "swap_xy_negated": 31.651053762435915,
+          "swap_xy_negate_x": 33.42396688461304,
+          "swap_xy_negate_y": 32.477042293548585
+        },
+        "best_convention": "identity",
+        "best_error": 3.3204208314418793,
+        "improvement_vs_zero_pct": 83.18917528222697,
+        "conclusive": true,
+        "pinned": false,
+        "default_convention": "identity",
+        "final_convention": "identity"
+      }
+    },
+    "mpf": {
+      "root": "/Volumes/External SSD/Mestrado/Datasets/ECCV2022MPF-net_dataset",
+      "pairs": 4188,
+      "sequences": 6,
+      "native_hw": [
+        512,
+        1024
+      ],
+      "splits": {
+        "train": 1977,
+        "val": 2211
+      },
+      "directions": {
+        "forward": 4188
+      },
+      "flow_convention": "negated",
+      "pin_convention": false,
+      "convention_diagnosis": {
+        "samples": 40,
+        "zero_flow_error": 29.61874990463257,
+        "convention_errors": {
+          "identity": 35.02206118106842,
+          "negated": 25.492432445287704,
+          "negate_x": 31.364142143726347,
+          "negate_y": 32.2255735874176,
+          "swap_xy": 35.617536783218384,
+          "swap_xy_negated": 36.02855162620544,
+          "swap_xy_negate_x": 36.475750827789305,
+          "swap_xy_negate_y": 36.62096390724182
+        },
+        "best_convention": "negated",
+        "best_error": 25.492432445287704,
+        "improvement_vs_zero_pct": 13.931436919623271,
+        "conclusive": true,
+        "pinned": false,
+        "default_convention": "identity",
+        "final_convention": "negated"
+      }
+    }
+  },
+  "totals": {
+    "pairs": 14009,
+    "splits": {
+      "train": 8278,
+      "val": 3164,
+      "test": 2567
+    }
+  }
+}
