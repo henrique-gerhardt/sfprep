@@ -9,17 +9,6 @@ It is intentionally minimal and self-contained: pure `numpy` / `Pillow` / `OpenC
 no deep-learning or HEALPix dependencies, so it runs anywhere and can be cited as
 the preprocessing artifact behind the paper's dataset section.
 
-## Why two layers (and why the big data never moves)
-
-| layer | what | size | role |
-| --- | --- | --- | --- |
-| **manifest** | `data_manifest/manifest.jsonl` + `datasets.json` | ~5 MB | source of truth; one line per frame pair, references original files; commit / share this |
-| **shards** | `shards/*.tar` | ~28 GB | normalized tensors; regenerated from manifest + raw datasets; local-only, git-ignored, never uploaded |
-
-You move around the tiny manifest and this code. The heavy normalized data is
-rebuilt on demand wherever the raw datasets are mounted (`--resume` + `rsync`
-only touch changed shards).
-
 ## Install
 
 ```bash
