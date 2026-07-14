@@ -33,6 +33,22 @@ root = "/Volumes/External SSD/Mestrado/Datasets/ECCV2022MPF-net_dataset"
 enabled = true
 default_convention = "identity"   # diagnosis overrides to "negated"
 
+[[dataset]]
+name = "flowscape"
+type = "flowscape"
+root = "/Volumes/External SSD/Mestrado/Datasets/FlowScape(Flow360)"
+enabled = true
+default_convention = "identity"   # VALIDATED 2026-07-13: warp probe, 8 highest-motion pairs (p90 70-93 px): identity 5.78/255 vs zero 9.14 / negated 10.99 / swapped 13.65
+pin_convention = true
+
+[[dataset]]
+name = "chairs360"
+type = "chairs360"
+root = "/Volumes/External SSD/Mestrado/chairs360_data"   # generator --out
+enabled = true                     # 23512 pairs generated 2026-07-13 (21412 train / 2100 val)
+default_convention = "identity"    # generator writes canonical [du_x, dv_y]
+pin_convention = true              # exact synthetic GT; nothing to diagnose
+
 # ---------------------------------------------------------------------------
 # Example: FlowScape, once you obtain access. Add an adapter first
 # (sfprep/adapters/flowscape.py, copied from _template.py), import it in
