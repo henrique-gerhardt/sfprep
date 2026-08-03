@@ -9,15 +9,30 @@ Sequence names repeat across train/ and test/, so sequences are namespaced by
 their official split to stay globally unique. The official train/test split is
 preserved; a slice of train becomes val.
 
-The two flow directions do NOT share a sign convention. ``fflows`` is canonical
-as stored; ``bflows`` is stored negated with respect to the frame1 -> frame2
-contract, and is emitted with ``negated`` so the shard obeys it. Measured
-2026-08-03 on flow360:test, SLOF ``singlerotation`` against the zero-flow
-baseline, backward pairs only: identity -28.7%, **negated +8.0%**, negate_x
--1.8%, negate_y -22.6%. Only one of the four is a usable target, and it is not
-the one this adapter shipped. The defect was invisible for two reasons: the
-zero baseline is invariant under a sign flip, so no data check catches it, and
-the dataset's own published evaluator reads ``fflow`` and never ``bflow``.
+The two flow directions do NOT share a sign convention, and ``fflows`` is the
+one that is wrong. Both files store a vector pointing at the *previous* frame,
+so ``fflows/N.npy`` is the negative of the N -> N+1 motion this project's shard
+contract requires, while ``bflows/N.npy`` already is the N -> N-1 motion.
+
+Measured 2026-08-03 on flow360:test with frozen TorchVision RAFT-large
+(independently trained, unambiguous convention), improvement over the zero-flow
+baseline, geodesic global:
+
+    direction   identity   negated
+    forward      -82.1%     +39.5%
+    backward     +49.3%     -75.5%
+
+Hence ``negated`` forward, ``identity`` backward. Two traps here, both of which
+this project fell into first:
+
+* The zero baseline is invariant under a sign flip, so no statistic computed
+  from the ground truth alone can detect the defect. It takes a predictor.
+* **A model trained against the reversed target reproduces its own published
+  table exactly.** SLOF's checkpoints do: our re-implementation of their
+  evaluator matches their shipped CSVs to six significant figures while their
+  models predict physically reversed motion. Reproducing a paper is a check on
+  the pipeline, never on the convention, and SLOF is therefore useless as an
+  arbiter of sign. Their own evaluator never reads ``bflow`` at all.
 """
 
 from __future__ import annotations
@@ -86,5 +101,5 @@ class Flow360Adapter(Adapter):
             frame1_rel=self.rel(f1), frame2_rel=self.rel(f2), flow_rel=self.rel(flow),
             flow_format=self.default_flow_format,
             height=hw[0], width=hw[1], split=split,
-            flow_convention="negated" if direction == "backward" else self.default_convention,
+            flow_convention="identity" if direction == "backward" else "negated",
         )
